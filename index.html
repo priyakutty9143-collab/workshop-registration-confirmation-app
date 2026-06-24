@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workshop Registration & Confirmation App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 500px;
+            margin: 20px auto;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+
+        .participant {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Workshop Registration & Confirmation App</h2>
+
+    <!-- Registration Form -->
+    <input type="text" id="name" placeholder="Enter Name">
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <button onclick="registerParticipant()">
+        Register
+    </button>
+
+    <!-- Confirmation Message -->
+    <p id="message"></p>
+
+    <!-- Participant List -->
+    <h3>Registered Participants</h3>
+    <div id="participantList"></div>
+
+    <script>
+
+        let participants = [];
+
+        // Register Participant
+        function registerParticipant() {
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+
+            if (name === "" || email === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Prevent Duplicate Entries
+            let exists = participants.some(
+                participant => participant.email === email
+            );
+
+            if (exists) {
+                alert("Participant already registered!");
+                return;
+            }
+
+            // Store Participant
+            participants.push({
+                name: name,
+                email: email
+            });
+
+            // Confirmation Message
+            document.getElementById("message").innerHTML =
+                "Registration Successful! Welcome " + name;
+
+            displayParticipants();
+
+            // Clear Form
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+        }
+
+        // Display Participant List
+        function displayParticipants() {
+
+            let output = "";
+
+            participants.forEach(participant => {
+                output += `
+                    <div class="participant">
+                        <strong>${participant.name}</strong><br>
+                        ${participant.email}
+                    </div>
+                `;
+            });
+
+            document.getElementById("participantList").innerHTML = output;
+        }
+
+    </script>
+
+</body>
+</html>
